@@ -32,7 +32,8 @@ class PermissionServiceTest {
         assertThat(PermissionService.ALL_CODES).contains(
                 "SALES_DISCOUNT", "SALES_EXPORT", "SALES_AFIP_RETRY", "CASH_HISTORY_VIEW",
                 "STOCK_VIEW", "STOCK_ADJUST", "CLIENTS_ACCOUNT_MANAGE", "SUPPLIERS_ACCOUNT_MANAGE",
-                "PURCHASES_VIEW", "PURCHASES_EDIT", "PURCHASES_CONFIRM", "USERS_MANAGE", "ROLES_MANAGE");
+                "PURCHASES_VIEW", "PURCHASES_EDIT", "PURCHASES_CONFIRM", "USERS_MANAGE", "ROLES_MANAGE",
+                "AI_ASSISTANT_USE");
         assertThat(PermissionService.ALL_CODES).doesNotHaveDuplicates();
         assertThat(PermissionService.CATALOG.stream()
                 .filter(e -> e[0].equals("SALES_VIEW"))

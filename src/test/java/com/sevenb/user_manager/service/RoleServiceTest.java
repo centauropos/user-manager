@@ -104,16 +104,17 @@ class RoleServiceTest {
         assertThatThrownBy(() -> service.setPermissions(1L, Set.of("SALES_VIEW")))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("ROLES_MANAGE")
-                .hasMessageContaining("USERS_MANAGE");
+                .hasMessageContaining("USERS_MANAGE")
+                .hasMessageContaining("AI_ASSISTANT_USE");
     }
 
     @Test
     void canAddPermissionsToAdmin() {
-        RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "ROLES_MANAGE");
+        RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE");
         stubExistingCodes();
         when(roleRepository.save(admin)).thenReturn(admin);
 
-        service.setPermissions(1L, Set.of("USERS_MANAGE", "ROLES_MANAGE", "STOCK_VIEW"));
+        service.setPermissions(1L, Set.of("USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE", "STOCK_VIEW"));
 
         verify(roleRepository).save(admin);
     }
@@ -162,12 +163,12 @@ class RoleServiceTest {
 
     @Test
     void adminCanChangeOwnRolePermissions() {
-        RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "ROLES_MANAGE");
+        RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE");
         currentUserWithRole(admin);
         stubExistingCodes();
         when(roleRepository.save(admin)).thenReturn(admin);
 
-        service.setPermissions(1L, Set.of("USERS_MANAGE", "ROLES_MANAGE", "STOCK_VIEW"));
+        service.setPermissions(1L, Set.of("USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE", "STOCK_VIEW"));
 
         verify(roleRepository).save(admin);
     }
@@ -196,11 +197,11 @@ class RoleServiceTest {
 
     @Test
     void adminRoleCanDropPlatformCodesFromBackfill() {
-        RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "ROLES_MANAGE", "PLATFORM_ADMIN");
+        RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE", "PLATFORM_ADMIN");
         stubExistingCodes();
         when(roleRepository.save(admin)).thenReturn(admin);
 
-        service.setPermissions(1L, Set.of("USERS_MANAGE", "ROLES_MANAGE"));
+        service.setPermissions(1L, Set.of("USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE"));
 
         verify(roleRepository).save(admin);
         assertThat(admin.getPermissions()).extracting(PermissionEntity::getCode).doesNotContain("PLATFORM_ADMIN");

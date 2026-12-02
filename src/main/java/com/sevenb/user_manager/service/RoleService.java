@@ -18,7 +18,8 @@ import java.util.stream.Collectors;
 public class RoleService {
 
     public static final String ADMIN_ROLE = "ADMIN";
-    private static final List<String> ADMIN_REQUIRED_CODES = List.of("USERS_MANAGE", "ROLES_MANAGE");
+    private static final List<String> ADMIN_REQUIRED_CODES = List.of(
+            "USERS_MANAGE", "ROLES_MANAGE", "AI_ASSISTANT_USE");
     private static final String PLATFORM_CODES_MESSAGE = "Los permisos de plataforma no se asignan por rol";
 
     private final RoleRepository roleRepository;
