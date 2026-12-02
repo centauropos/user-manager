@@ -5,6 +5,7 @@ import com.sevenb.user_manager.repository.PermissionRepository;
 import com.sevenb.user_manager.security.PermissionGuard;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -15,6 +16,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
+@Order(1)
 public class PermissionService implements ApplicationRunner {
 
     public static final List<String[]> CATALOG = Arrays.asList(
@@ -48,6 +50,7 @@ public class PermissionService implements ApplicationRunner {
             new String[]{"PURCHASES_CONFIRM",        "Confirmar compras y aplicar stock"},
             new String[]{"USERS_MANAGE",             "Gestionar usuarios"},
             new String[]{"ROLES_MANAGE",             "Gestionar roles y permisos"},
+            new String[]{"AI_ASSISTANT_USE",         "Usar el Asistente IA"},
             new String[]{"PLATFORM_ADMIN",           "Administrador de la plataforma Centauro"}
     );
 
