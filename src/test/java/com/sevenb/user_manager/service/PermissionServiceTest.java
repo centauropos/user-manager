@@ -41,6 +41,19 @@ class PermissionServiceTest {
     }
 
     @Test
+    void catalogContainsPaymentSetupCodes() {
+        assertThat(PermissionService.ALL_CODES).contains("PAYMENT_SETUP_VIEW", "PAYMENT_SETUP_MANAGE");
+        assertThat(PermissionService.isPlatformCode("PAYMENT_SETUP_VIEW")).isFalse();
+        assertThat(PermissionService.isPlatformCode("PAYMENT_SETUP_MANAGE")).isFalse();
+        assertThat(PermissionService.CATALOG.stream()
+                .filter(e -> e[0].equals("PAYMENT_SETUP_VIEW"))
+                .findFirst().orElseThrow()[1]).isEqualTo("Ver bancos, billeteras y lectores de tarjeta");
+        assertThat(PermissionService.CATALOG.stream()
+                .filter(e -> e[0].equals("PAYMENT_SETUP_MANAGE"))
+                .findFirst().orElseThrow()[1]).isEqualTo("Gestionar bancos, billeteras y lectores de tarjeta");
+    }
+
+    @Test
     void requireExistingCodesReturnsEntitiesWhenAllExist() {
         when(repository.findAllById(any())).thenReturn(List.of(permission("SALES_VIEW"), permission("SALES_CREATE")));
 
