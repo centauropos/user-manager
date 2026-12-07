@@ -234,6 +234,25 @@ class RoleServiceTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
+    void seedDefaultRolesGrantsPaymentSetupToAdminAndSupervisorButNotCajero() {
+        when(roleRepository.existsByTenantId(TENANT)).thenReturn(false);
+        when(permissionService.findByCodes(any())).thenReturn(permissions());
+
+        service.seedDefaultRolesForTenant(TENANT);
+
+        ArgumentCaptor<Set<String>> codes = ArgumentCaptor.forClass(Set.class);
+        verify(permissionService, times(3)).findByCodes(codes.capture());
+        Set<String> admin = codes.getAllValues().get(0);
+        Set<String> supervisor = codes.getAllValues().get(1);
+        Set<String> cajero = codes.getAllValues().get(2);
+        assertThat(admin).contains("PAYMENT_SETUP_VIEW", "PAYMENT_SETUP_MANAGE");
+        assertThat(supervisor).contains("PAYMENT_SETUP_VIEW", "PAYMENT_SETUP_MANAGE");
+        assertThat(cajero).doesNotContain("PAYMENT_SETUP_VIEW", "PAYMENT_SETUP_MANAGE");
+        assertThat(cajero).contains("CASH_SESSIONS_MANAGE");
+    }
+
+    @Test
     void getPermissionsHidesPlatformCodesFromNonPlatformAdmin() {
         RoleEntity admin = role(1L, "ADMIN", "USERS_MANAGE", "PLATFORM_ADMIN");
         when(permissionGuard.isPlatformAdmin()).thenReturn(false);

@@ -51,6 +51,8 @@ public class PermissionService implements ApplicationRunner {
             new String[]{"USERS_MANAGE",             "Gestionar usuarios"},
             new String[]{"ROLES_MANAGE",             "Gestionar roles y permisos"},
             new String[]{"AI_ASSISTANT_USE",         "Usar el Asistente IA"},
+            new String[]{"PAYMENT_SETUP_VIEW",       "Ver bancos, billeteras y lectores de tarjeta"},
+            new String[]{"PAYMENT_SETUP_MANAGE",     "Gestionar bancos, billeteras y lectores de tarjeta"},
             new String[]{"PLATFORM_ADMIN",           "Administrador de la plataforma Centauro"}
     );
 
