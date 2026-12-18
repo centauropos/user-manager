@@ -54,6 +54,25 @@ class PermissionServiceTest {
     }
 
     @Test
+    void catalogContainsPaymentOrdersAndRetentionCodes() {
+        assertThat(PermissionService.ALL_CODES).contains(
+                "PAYMENT_ORDERS_VIEW",
+                "PAYMENT_ORDERS_DRAFT",
+                "PAYMENT_ORDERS_ISSUE",
+                "PAYMENT_ORDERS_CONFIRM",
+                "PAYMENT_ORDERS_VOID",
+                "PAYMENT_ORDERS_WITHHOLDING_ADJUST",
+                "RETENTION_CONFIG_MANAGE",
+                "RETENTION_VIEW");
+        assertThat(PermissionService.CATALOG.stream()
+                .filter(e -> e[0].equals("PAYMENT_ORDERS_VIEW"))
+                .findFirst().orElseThrow()[1]).isEqualTo("Consultar órdenes de pago");
+        assertThat(PermissionService.CATALOG.stream()
+                .filter(e -> e[0].equals("RETENTION_VIEW"))
+                .findFirst().orElseThrow()[1]).isEqualTo("Consultar retenciones practicadas");
+    }
+
+    @Test
     void requireExistingCodesReturnsEntitiesWhenAllExist() {
         when(repository.findAllById(any())).thenReturn(List.of(permission("SALES_VIEW"), permission("SALES_CREATE")));
 
