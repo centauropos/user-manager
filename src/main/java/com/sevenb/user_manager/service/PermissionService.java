@@ -53,6 +53,14 @@ public class PermissionService implements ApplicationRunner {
             new String[]{"AI_ASSISTANT_USE",         "Usar el Asistente IA"},
             new String[]{"PAYMENT_SETUP_VIEW",       "Ver bancos, billeteras y lectores de tarjeta"},
             new String[]{"PAYMENT_SETUP_MANAGE",     "Gestionar bancos, billeteras y lectores de tarjeta"},
+            new String[]{"PAYMENT_ORDERS_VIEW",              "Consultar órdenes de pago"},
+            new String[]{"PAYMENT_ORDERS_DRAFT",             "Crear/editar borradores de órdenes de pago"},
+            new String[]{"PAYMENT_ORDERS_ISSUE",             "Emitir órdenes de pago"},
+            new String[]{"PAYMENT_ORDERS_CONFIRM",           "Confirmar pagos de órdenes"},
+            new String[]{"PAYMENT_ORDERS_VOID",              "Anular órdenes de pago"},
+            new String[]{"PAYMENT_ORDERS_WITHHOLDING_ADJUST","Ajustar retenciones manualmente"},
+            new String[]{"RETENTION_CONFIG_MANAGE",          "Configurar regímenes de retención"},
+            new String[]{"RETENTION_VIEW",                   "Consultar retenciones practicadas"},
             new String[]{"PLATFORM_ADMIN",           "Administrador de la plataforma Centauro"}
     );
 
