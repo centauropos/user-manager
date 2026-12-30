@@ -91,6 +91,17 @@ class PermissionServiceTest {
     }
 
     @Test
+    void catalogContainsCreditNoteCodes() {
+        assertThat(PermissionService.ALL_CODES).contains("CREDIT_NOTES_VIEW", "CREDIT_NOTES_CREATE");
+        assertThat(PermissionService.CATALOG.stream()
+                .filter(e -> e[0].equals("CREDIT_NOTES_VIEW"))
+                .findFirst().orElseThrow()[1]).isEqualTo("Ver notas de crédito");
+        assertThat(PermissionService.CATALOG.stream()
+                .filter(e -> e[0].equals("CREDIT_NOTES_CREATE"))
+                .findFirst().orElseThrow()[1]).isEqualTo("Emitir notas de crédito");
+    }
+
+    @Test
     void catalogContainsPlatformAdmin() {
         assertThat(PermissionService.ALL_CODES).contains("PLATFORM_ADMIN");
         assertThat(PermissionService.isPlatformCode("PLATFORM_ADMIN")).isTrue();

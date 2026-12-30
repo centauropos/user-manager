@@ -142,7 +142,8 @@ public class RoleService {
 
         Set<String> cajeroCodes = Set.of(
                 "SALES_CREATE", "SALES_VIEW", "SALES_AFIP_RETRY", "PRODUCTS_VIEW",
-                "CLIENTS_VIEW", "CASH_SESSIONS_MANAGE"
+                "CLIENTS_VIEW", "CASH_SESSIONS_MANAGE",
+                "CREDIT_NOTES_VIEW", "CREDIT_NOTES_CREATE"
         );
 
         createSeededRole(tenantId, ADMIN_ROLE,   "Administrador con acceso total",     allCodes);
