@@ -61,6 +61,8 @@ public class PermissionService implements ApplicationRunner {
             new String[]{"PAYMENT_ORDERS_WITHHOLDING_ADJUST","Ajustar retenciones manualmente"},
             new String[]{"RETENTION_CONFIG_MANAGE",          "Configurar regímenes de retención"},
             new String[]{"RETENTION_VIEW",                   "Consultar retenciones practicadas"},
+            new String[]{"CREDIT_NOTES_VIEW",                "Ver notas de crédito"},
+            new String[]{"CREDIT_NOTES_CREATE",              "Emitir notas de crédito"},
             new String[]{"PLATFORM_ADMIN",           "Administrador de la plataforma Centauro"}
     );
 
